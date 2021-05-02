@@ -1,0 +1,125 @@
+@startuml Constellation
+
+cloud "AWS Account - Central Ecosystem" {
+    artifact "Ecosystem server"
+}
+
+rectangle "Company 1" {
+    cloud "AWS Account - Company 1" {
+        artifact "Cloud c1-1"
+    }
+
+    node "Fusion OS Factory Server - Company 1" {
+        artifact "Factory c1-1"
+    } 
+
+    package "Floor - Company 1" {
+        node "Gateway c1-1" {
+            artifact "Fusion OS Connect (c1-1)"
+        }
+        node "Gateway c1-2" {
+            artifact "Fusion OS Connect (c1-2)"
+        }
+        node "Gateway c1-3" {
+            artifact "Fusion OS Connect (c1-3)"
+        }
+        rectangle "<img machine.png>" as m11 #white 
+        rectangle "<img machine.png>" as m12 #white 
+        rectangle "<img machine.png>" as m13 #white 
+    } 
+
+    [Cloud c1-1] -- [Factory c1-1]
+
+    [Factory c1-1] -- [Fusion OS Connect (c1-1)]
+    [Factory c1-1] -- [Fusion OS Connect (c1-2)]
+    [Factory c1-1] -- [Fusion OS Connect (c1-3)]
+
+    [Fusion OS Connect (c1-1)] -- [m11]
+    [Fusion OS Connect (c1-2)] -- [m12]
+    [Fusion OS Connect (c1-3)] -- [m13]
+}
+
+rectangle "Company 2" {
+    cloud "Azure Account - Company 2" {
+        artifact "Cloud c2-1"
+    }
+
+    node "Fusion OS Factory Server - Company 2" {
+        artifact "Factory c2-1"
+        artifact "Factory c2-2"
+    } 
+
+    package "Floor - Company 2" {
+        node "Gateway c2-1" {
+            artifact "Fusion OS Connect (c2-1)" 
+        }
+        node "Gateway c2-2" {
+            artifact "Fusion OS Connect (c2-2)"
+        }
+        node "Gateway c2-3" {
+            artifact "Fusion OS Connect (c2-3)"
+        }
+        rectangle "<img machine.png>" as m21 #white 
+        rectangle "<img machine.png>" as m22 #white 
+        rectangle "<img machine.png>" as m23 #white 
+    } 
+
+    [Cloud c2-1] -- [Factory c2-1]
+
+    [Factory c2-1] -- [Fusion OS Connect (c2-1)]
+    [Factory c2-1] -- [Fusion OS Connect (c2-2)]
+    [Factory c2-2] -- [Fusion OS Connect (c2-3)]
+
+    [Fusion OS Connect (c2-1)] -- [m21]
+    [Fusion OS Connect (c2-2)] -- [m22]
+    [Fusion OS Connect (c2-3)] -- [m23]
+}
+
+rectangle "Company 3" {
+    node "Fusion OS Factory Server - Company 3" {
+        artifact "Factory c3-1"
+    } 
+
+    package "Floor - Company 3" {
+        node "Gateway c3-1" {
+            artifact "Fusion OS Connect (c3-1)"
+        }
+        node "Gateway c3-2" {
+            artifact "Fusion OS Connect (c3-2)"
+        }
+        node "Gateway c3-3" {
+            artifact "Fusion OS Connect (c3-3)"
+        }
+        node "Gateway c3-4" {
+            artifact "Fusion OS Connect (c3-4)"
+        }
+        node "Gateway c3-5" {
+            artifact "Fusion OS Connect (c3-5)"
+        }
+        rectangle "<img machine.png>" as m31 #white 
+        rectangle "<img machine.png>" as m32 #white 
+        rectangle "<img machine.png>" as m33 #white 
+        rectangle "<img machine.png>" as m34 #white 
+        rectangle "<img machine.png>" as m35 #white 
+    } 
+
+    [Cloud c2-1] -- [Factory c2-2]
+
+    [Factory c3-1] -- [Fusion OS Connect (c3-1)]
+    [Factory c3-1] -- [Fusion OS Connect (c3-2)]
+    [Factory c3-1] -- [Fusion OS Connect (c3-3)]
+    [Factory c3-1] -- [Fusion OS Connect (c3-4)]
+    [Factory c3-1] -- [Fusion OS Connect (c3-5)]
+
+    [Fusion OS Connect (c3-1)] -- [m31]
+    [Fusion OS Connect (c3-2)] -- [m32]
+    [Fusion OS Connect (c3-3)] -- [m33]
+    [Fusion OS Connect (c3-4)] -- [m34]
+    [Fusion OS Connect (c3-5)] -- [m35]
+}
+
+[Ecosystem server] -- [Cloud c1-1]
+[Ecosystem server] -- [Cloud c2-1]
+[Ecosystem server] --- [Factory c3-1]
+
+@enduml

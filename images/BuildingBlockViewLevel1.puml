@@ -1,0 +1,42 @@
+@startuml BuildingBlockViewLevel1
+
+skinparam defaultTextAlignment center
+
+skinparam node {
+	backgroundColor<<Group>> LightGreen
+}
+
+node "<b>Factory Server Applications</b>" <<Group>> {
+    rectangle "OISP" <<Group>> {
+        artifact "OISP Auth" <<Service>>
+        artifact "OISP Application" <<Application>>
+        database "DB"
+    }
+    rectangle "Fusion" <<Group>> {
+        artifact "Factory Manager" <<Application>>
+        artifact "Fleet Manager" <<Application>>
+    }
+    rectangle "Gateway Management" <<Group>> {
+        artifact "Fusion Gateway Master" as fgmaster <<Application>>
+        artifact "Fusion Gateway Repo" as fdocker <<Application>>
+    }
+}
+
+node "<b>Gateway Applications</b>" <<Group>> {
+    artifact "Asset Profile Processor" <<Application>> 
+    artifact "K3S Client" <<Application>> 
+}
+
+[OISP Auth] --> [Factory Manager] : Provides auth to 
+[OISP Auth] --> [Fleet Manager] : Provides auth to
+[Factory Manager] ---> [DB] : persists to
+[OISP Auth] --> [OISP Application] : Provides auth to
+[OISP Application] --> [DB] : persists to
+[Fleet Manager] ---> [DB] : persists to
+[Fleet Manager] -> fgmaster : onboards device
+fgmaster ---> [K3S Client] : controls / deploys to
+fdocker <--- [K3S Client] : pulls image from
+[K3S Client] -> [Asset Profile Processor] : deploys and configures
+[OISP Application] <--- [Asset Profile Processor] : sends sensor data to
+
+@enduml

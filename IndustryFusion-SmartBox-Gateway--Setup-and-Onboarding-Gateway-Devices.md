@@ -7,7 +7,7 @@ In order to setup and onboard assets on your gateway you need to do the followin
 
 **GitHub repos:**
 
-[IndustryFusion-private-](https://github.com/mattmikulina/IndustryFusion-private-)
+[IndustryFusion](https://github.com/IndustryFusion/IndustryFusion)
 
 [machine-config repo](https://github.com/mattmikulina/IndustryFusion-machine-configs)
 

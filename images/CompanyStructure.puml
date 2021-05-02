@@ -1,0 +1,84 @@
+@startuml CompanyStructure
+
+skinparam rectangle {
+    BackgroundColor<<EC>> LightBlue
+    BackgroundColor<<MM>> LightGreen
+    BackgroundColor<<FO>> LightCyan
+}
+
+
+rectangle Ecosystem <<EC>> {
+    object "Fusion Ecosystem\n<<Company>>" as c_if
+    object "Plasma Cutter\n<<AssetTypeTemplate>>" as att_pc
+    object "Air Filter\n<<AssetTypeTemplate>>" as att_af
+
+    c_if -- att_pc
+    c_if -- att_af
+}
+
+rectangle Microstep <<MM>> {
+    object "MicroStep\n<<Company>>" as c_ms
+
+    object "MSF\n<<AssetSeries>>" as as_msf
+    object "MSF Compact\n<<AssetSeries>>" as as_msfc
+    object "CombiCut\n<<AssetSeries>>" as as_cc
+
+    c_ms -- as_msf
+    c_ms -- as_msfc
+    c_ms -- as_cc
+}
+
+rectangle "Keller" <<MM>> {
+    object "Keller Lufttechnik\n<<Company>>" as c_kf
+
+    object "VARIO eco\n<<AssetSeries>>" as as_ve
+    object "JET-SET\n<<AssetSeries>>" as as_js
+
+    c_kf -- as_ve
+    c_kf -- as_js
+}
+
+rectangle "Stürm" <<FO>> {
+    object "StürmSFS \n<<Company>>" as c_sfs
+
+    object "MSF Main\n<<Asset>>" as a_msfm
+    object "MSF Aux\n<<Asset>>" as a_msfa
+    object "MSF Compact\n<<Asset>>" as a_msfc
+    object "CombiCut 1\n<<Asset>>" as a_cc1
+    object "CombiCut 2\n<<Asset>>" as a_cc2
+    object "CombiCut 3\n<<Asset>>" as a_cc3
+
+    object "VARIO eco Main\n<<Asset>>" as a_ve
+    object "JET-SET West\n<<Asset>>" as a_jsw
+    object "JET-SET Aux\n<<Asset>>" as a_jsa
+
+    c_sfs -- a_msfm
+    c_sfs -- a_msfa
+    c_sfs -- a_msfc
+    c_sfs -- a_cc1
+    c_sfs -- a_cc2
+    c_sfs -- a_cc3
+    c_sfs -- a_ve
+    c_sfs -- a_jsw
+    c_sfs -- a_jsa
+}
+
+att_pc --- as_msf
+att_pc --- as_msfc
+att_pc --- as_cc
+
+att_af --- as_ve
+att_af --- as_js
+
+as_msf --- a_msfm
+as_msf --- a_msfa
+as_msfc --- a_msfc
+as_cc --- a_cc1
+as_cc --- a_cc2
+as_cc --- a_cc3
+as_ve --- a_ve
+as_js --- a_jsw
+as_js --- a_jsa
+
+
+@enduml

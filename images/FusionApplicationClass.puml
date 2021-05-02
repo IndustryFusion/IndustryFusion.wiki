@@ -1,0 +1,120 @@
+@startuml FusionApplicationClass
+
+rectangle FactoryManager {
+    entity Company {
+        * id
+        --
+        * role
+        * name
+        * description
+        * iconid
+        * pictureid
+    }
+
+    entity Location {
+        * id
+        --
+        * companyid
+        * name
+        * type
+        * pictureid
+        * addrline1
+        * addrline2
+        * addrcity
+        * addrzip
+        * addrcountry
+        addrlat
+        addrlong
+    }
+
+    entity Room {
+        * id
+        --
+        * locationid
+        * name
+    }
+
+    entity FieldValueOverride {
+        * id
+        --
+        * assetid
+        * parameterid
+        * value
+    }
+
+    Company "1" -- "0..*" Location
+    Location "1" -- "0..*" Room
+}
+
+rectangle FleetManager {
+    entity AssetTypeTemplate {
+        * id
+        --
+        * fieldids
+    }
+
+    entity AssetSeries {
+        * id
+        --
+        * name
+        * description
+        * pictureid
+        * type
+    }
+
+    entity Asset {
+        * id
+        --
+        * companyid
+        * roomid
+        * name
+        * description
+        * pictureid
+        * controlsystemtype
+        * withgateway
+        * gatewayconnectivity
+        * category
+    }
+
+    entity Field {
+        * id
+        --
+        * name
+        * registeraddress
+        * format
+        * unit
+        * accuracy
+    }
+
+    entity AssetFunction {
+        * id
+        --
+        * name
+        * assetfieldid
+    }
+
+    entity AssetFunctionFieldLink {
+        * id
+        --
+        * name
+        * assetfieldid
+        * type
+    }
+
+    AssetTypeTemplate "1" -- "0..*" Field
+    AssetTypeTemplate "1" --- "0..*" AssetSeries
+    AssetSeries "1" -- "0..*" Field
+    AssetSeries "1" --- "0..*" Asset
+    Asset "1" -- "0..*" Field
+    AssetFunction "1" -- "0..*" AssetFunctionFieldLink
+    AssetFunctionFieldLink "1" -- "0..*" Field
+}
+
+Room -right[hidden]- FieldValueOverride
+Room "0..1" -- "0..*" Asset
+Company "1" --- "0..*" Asset
+AssetTypeTemplate "0..*" - "1" Company
+AssetSeries --- Company
+Field "1" - "0..1" FieldValueOverride
+
+@enduml

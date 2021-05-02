@@ -1,0 +1,57 @@
+@startuml GatewayDeployment
+
+skinparam defaultTextAlignment center
+
+skinparam node {
+	backgroundColor<<device>> PowderBlue
+	backgroundColor<<OS>> PapayaWhip
+	backgroundColor<<Platform>> LightGreen
+	backgroundColor<<VM>> LightGray
+    backgroundColor<<Service>> LightGoldenRodYellow
+}
+skinparam rectangle {
+    backgroundColor<<Service>> LightGoldenRodYellow
+    BorderStyle<<Group>> dashed
+}
+skinparam artifact {
+	backgroundColor<<Service>> Pink
+    backgroundColor<<Service>> LightGoldenRodYellow
+}
+
+node "<b>Factory Server</b>" <<device>> {
+    rectangle "OISP" <<Group>> {
+        artifact "OISP Southbound API" <<Service>>
+        artifact "..." <<Service>>
+    }
+    rectangle "Gateway Management" <<Group>> {
+        artifact "Fusion Gateway Master Service" as fgmaster <<Service>> {
+            artifact "K3S Master" <<Service>> 
+        }
+        artifact "Fusion Gateway Repo" as fdocker <<Service>>
+    }
+
+    [...] -- [OISP Southbound API]
+}
+
+node "<b>Gateway</b>" <<device>> {
+    node "<b>Linux / Fusion OS connect</b>" <<OS>> {
+        rectangle "<b>Fusion OS connect services</b>" <<Service>>
+        node "<b>Kubernetes K3S</b>" as k3sslaves <<Platform>> {
+            artifact "OISP Agent" <<Service>> 
+            artifact "Asset Profile Processor" <<Service>> 
+            artifact "Connectivity Driver" <<Service>> 
+        }
+    }
+
+    [OISP Agent] -- [Asset Profile Processor]
+    [Asset Profile Processor] -- [Connectivity Driver]
+}
+
+rectangle "<img machine.png>" as machine #white 
+
+[Connectivity Driver] -- machine
+[OISP Southbound API] --- [OISP Agent]
+[K3S Master] -- k3sslaves
+fdocker -- k3sslaves
+
+@enduml

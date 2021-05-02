@@ -7,7 +7,6 @@ IndustryFusion is an initiative of the Industry Business Network 4.0 e.V. whose 
 
 # Challenge
 
-![Industrie 3.0 & 4.0](images/i3i4.png)
 
 Many of the SMEs in Germany are currently at the Industry 3.0 level in that they profit from computerization and connectivity of their manufacturing assets but few have yet to profit from the possibilities offered by Industry 4.0. Many see the benefits involved and are keen to acquire capabilities on these levels but are reluctant to or are unsure how to take the step for a number of reasons:
 

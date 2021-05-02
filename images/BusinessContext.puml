@@ -1,0 +1,26 @@
+@startuml BusinessContext
+
+:Factory Owner:
+:Machine Manufacturer:
+
+rectangle "Company" {
+    node "Fusion OS Factory Server" {
+        artifact "Fusion Server"
+    } 
+
+    package "Floor" {
+        node "Gateway" {
+            artifact "Fusion OS Connect"
+        }
+        rectangle "<img machine.png>" as machine #white 
+    } 
+}
+
+[Fusion Server] -- [Fusion OS Connect]
+
+[Fusion OS Connect] -- [machine]
+
+[Factory Owner] -- [Fusion Server]
+[Machine Manufacturer] -- [Fusion Server]
+
+@enduml

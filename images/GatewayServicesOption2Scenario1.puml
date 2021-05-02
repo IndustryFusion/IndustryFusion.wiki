@@ -1,0 +1,41 @@
+@startuml GatewayDeploymentOption2Scenario1
+
+skinparam defaultTextAlignment center
+
+skinparam node {
+	backgroundColor<<device>> PowderBlue
+	backgroundColor<<OS>> PapayaWhip
+	backgroundColor<<Platform>> LightGreen
+	backgroundColor<<VM>> LightGray
+    backgroundColor<<Service>> LightGoldenRodYellow
+    backgroundColor<<Container>> LightGoldenRodYellow
+}
+skinparam rectangle {
+    backgroundColor<<Service>> LightGoldenRodYellow
+    BorderStyle<<Group>> dashed
+}
+skinparam artifact {
+	backgroundColor<<Service>> Pink
+    backgroundColor<<Service>> LightGoldenRodYellow
+    backgroundColor<<Container>> LightGoldenRodYellow
+}
+
+node "<b>Kubernetes K3S</b>" as k3sslaves <<Platform>> {
+    artifact "OISP Agent" <<Container>> 
+    artifact "Asset Profile Processor" <<Container>> {
+        artifact "Asset Profile Service" <<Service>> 
+        artifact "Connectivity Driver" <<Service>> 
+    }
+
+    () "UDP / TCP" as oispprot
+
+    [OISP Agent] <-- oispprot
+    oispprot <-- [Asset Profile Service]
+    [Asset Profile Service] --> [Connectivity Driver] : uses
+}
+
+rectangle "<img machine.png>" as machine #white 
+
+[Connectivity Driver] --> machine : pull
+
+@enduml

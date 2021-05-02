@@ -1,0 +1,100 @@
+@startuml EcosystemDeployment
+
+skinparam defaultTextAlignment center
+
+skinparam node {
+	backgroundColor<<device>> PowderBlue
+	backgroundColor<<OS>> PapayaWhip
+	backgroundColor<<Platform>> LightGreen
+	backgroundColor<<VM>> LightGray
+    backgroundColor<<Service>> LightGoldenRodYellow
+}
+skinparam rectangle {
+    backgroundColor<<Service>> LightGoldenRodYellow
+    BorderStyle<<Group>> dashed
+}
+skinparam artifact {
+	backgroundColor<<Service>> Pink
+    backgroundColor<<Service>> LightGoldenRodYellow
+}
+
+node "<b>Factory Server</b>" <<device>> {
+    node "<b>StarlingX</b>" <<OS>> {
+        rectangle "<b>StarlingX Services</b>" <<Service>>
+        node "<b>Open Stack</b>" <<Platform>> {
+            rectangle "Gateway Management" <<Group>> {
+                node "<b>Gateway MasterVM </b>" <<VM>> {
+                    artifact "Fusion Gateway Master Service" as fgmaster <<Service>> {
+                        artifact "K3S Master" <<Service>> 
+                    }
+                }
+                node "<b>Fusion Docker Repo VM</b>" <<VM>> {
+                    artifact "Fusion Gateway Repo" as fdocker <<Service>>
+                }
+            }
+        }
+        node "<b>Kubernetes K8S</b>" <<Platform>> {
+            rectangle "OISP" <<Group>> {
+                artifact "OISP Northbound API" <<Service>>
+                queue "OISP Kafka" <<Service>>
+                database "DB"
+                artifact "OISP Frontend" <<Service>>
+                artifact "OISP Backend" <<Service>>
+                artifact "OISP Auth" <<Service>>
+                artifact "OISP Alerting" <<Service>> {
+                    artifact "OISP Flink" <<Service>>
+                }
+                artifact "OISP Dashboards" <<Service>>
+                database "OISP TS DB"
+                artifact "OISP Southbound API" <<Service>>
+            }
+            rectangle "Fusion" <<Group>> {
+                artifact "Factory Manager" <<Service>>
+                artifact "Fleet Manager" <<Service>>
+                artifact "Analysis" <<Service>>
+                database "Datalake"
+            }
+        }
+    }
+}
+
+node "<b>Gateway</b>" <<device>> {
+    node "<b>Linux / Fusion OS connect</b>" <<OS>> {
+        rectangle "<b>Fusion OS connect services</b>" <<Service>>
+        node "<b>Kubernetes K3S</b>" as k3sslaves <<Platform>> {
+            artifact "OISP Agent" <<Service>> 
+            artifact "Asset Profile Processor" <<Service>> 
+            artifact "Connectivity Driver" <<Service>> 
+        }
+    }
+}
+
+rectangle "<img machine.png>" as machine #white 
+
+[OISP Auth] -- [Factory Manager]
+[OISP Auth] -- [Fleet Manager]
+[Factory Manager] --- [DB]
+[Factory Manager] --- [OISP TS DB]
+[Fleet Manager] --- [DB]
+[Fleet Manager] --- fgmaster
+[OISP Auth] -- [OISP Dashboards]
+[OISP Auth] -- [OISP Frontend]
+[OISP Auth] -- [OISP Northbound API]
+[OISP Dashboards] --- [OISP TS DB]
+[OISP Northbound API] -- [OISP Backend]
+[OISP Frontend] -- [OISP Backend]
+[OISP Backend] -- [DB]
+[OISP TS DB] -- [OISP Kafka]  
+[DB] -- [OISP Kafka]
+[Analysis] --- [Datalake]
+[Datalake] -- [OISP Kafka]
+[OISP Flink] --- [OISP Kafka]
+[OISP Southbound API] - [OISP Kafka]
+[OISP Southbound API] --- [OISP Agent]
+[OISP Agent] -- [Asset Profile Processor]
+[Asset Profile Processor] -- [Connectivity Driver]
+[Connectivity Driver] -- machine
+[K3S Master] -- k3sslaves
+fdocker -- k3sslaves
+
+@enduml
