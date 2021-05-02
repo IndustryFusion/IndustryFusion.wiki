@@ -1,4 +1,9 @@
-Welcome to the IndustryFusion wiki! <br>
+## Welcome to the wiki of IndustryFusion!
 
+### Architecture
 
-Further pages will follow.
+Link to the [arc42 documentation](00-arc42) of the project.
+
+### Misc links
+
+Access to the [UX prototype](UX-prototype) for the project.
