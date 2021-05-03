@@ -39,7 +39,7 @@ The underlying OSs should be as lightweight as possible and focus on running con
 # Architecture
 The following picture illustrates schematically the general architecture:
 
-![General architecture](images/msarch.png)
+![General architecture](architecture/images/msarch.png)
 
 Source: https://docs.oracle.com/en/solutions/learn-architect-microservice/index.html
 

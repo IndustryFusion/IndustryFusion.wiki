@@ -5,7 +5,7 @@
 # White box Overall System
 
 Here the top level building blocks are shown with their relationship to each other.
-![Build Block View Level 1](images/BuildingBlockViewLevel1.png)
+![Build Block View Level 1](architecture/images/BuildingBlockViewLevel1.png)
 
 | **Name**              | **Responsibility**                                                          |
 | --------------------- | --------------------------------------------------------------------------- |

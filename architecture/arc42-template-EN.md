@@ -275,7 +275,7 @@ level without disclosing implementation details.
 The building block view is a hierarchical collection of black boxes and
 white boxes (see figure below) and their descriptions.
 
-![Hierarchy of building blocks](images/05_building_blocks-EN.png)
+![Hierarchy of building blocks](architecture/images/05_building_blocks-EN.png)
 
 **Level 1** is the white box description of the overall system together
 with black box descriptions of all contained building blocks.
@@ -675,7 +675,7 @@ Note: it might be difficult to assign individual concepts to one
 specific topic on this list.
 
 ![Possible topics for crosscutting
-concepts](images/08-Crosscutting-Concepts-Structure-EN.png)
+concepts](architecture/images/08-Crosscutting-Concepts-Structure-EN.png)
 
 *\<Concept 1\>*
 ---------------

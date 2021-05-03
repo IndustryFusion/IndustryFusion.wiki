@@ -4,11 +4,11 @@
 
 The following is a schematic view of the context:
 
-![Industry Fusion](images/context.png)
+![Industry Fusion](architecture/images/context.png)
 
 # Business Context
 The MVP business context is as follows:  
-![Industry Fusion Business Context](images/BusinessContext.png)
+![Industry Fusion Business Context](architecture/images/BusinessContext.png)
 
 All users interact with the factory server running Fusion OS. The factory server is connected to one or several gateways which are in turn connected to the physical assets. No further interfacing with the surroundings is envisaged. 
 

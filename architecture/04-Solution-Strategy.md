@@ -7,7 +7,7 @@ Here the design of core components or aspects of the system are detailed.
 # OISP and Overall Architecture
 The following is the big-picture architecture describing the use of StarlingX, OpenStack, K8S, K3S and OISP.
 It also illustrates the integration of OISP with the Fusion Application.
-![Ecosystem Overall Arch](images/EcosystemDeployment.png)
+![Ecosystem Overall Arch](architecture/images/EcosystemDeployment.png)
 
 # Gateway runtime 
 

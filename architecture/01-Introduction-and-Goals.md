@@ -38,7 +38,7 @@ IndustryFusion is an IIoT ecosystem comprising of a number of components:
 3. Ecosystem services
    1. Auth and User Management: control access and authorization of users to the ecosystem
 
-![Industry Fusion](images/context.png)
+![Industry Fusion](architecture/images/context.png)
 
 ## Top level requirements
 
