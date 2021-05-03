@@ -1,4 +1,4 @@
-# IndustryFusion Wiki Content
+# Wiki Navigation
 
 * [Architecture](https://github.com/IndustryFusion/IndustryFusion/wiki/00-arc42) 
 	* [01 Introduction and Goals](https://github.com/IndustryFusion/IndustryFusion/wiki/01-Introduction-and-Goals)  
@@ -7,14 +7,18 @@
 	* [04 Solution Strategy](https://github.com/IndustryFusion/IndustryFusion/wiki/04-Solution-Strategy)  
 		* [04.1 Solution Strategy Gateway Runtime](https://github.com/IndustryFusion/IndustryFusion/wiki/04.1-Solution-Strategy-Gateway-Runtime)  
 	* [05 Building Block View](https://github.com/IndustryFusion/IndustryFusion/wiki/05-Building-Block-View)  
+		* [05.3 Building Block View Fusion Application](https://github.com/IndustryFusion/IndustryFusion/wiki/05.3-Building-Block-View-Fusion-Application)  
 	* [06 Runtime View](https://github.com/IndustryFusion/IndustryFusion/wiki/06-Runtime-View)  
 	* [07 Deployment View](https://github.com/IndustryFusion/IndustryFusion/wiki/07-Deployment-View)  
 	* [08 Cross-cutting Concepts](https://github.com/IndustryFusion/IndustryFusion/wiki/08-Concepts)  
 	* [09 Design Decisions](https://github.com/IndustryFusion/IndustryFusion/wiki/09-Design-Decisions)  
+		* [09.1 Design Decisions Gateway Runtime](https://github.com/IndustryFusion/IndustryFusion/wiki/09.1-Design-Decisions-Gateway-Runtime)  
+		* [09.2 Design Decisions Deletion](https://github.com/IndustryFusion/IndustryFusion/wiki/09.2-Design-Decisions-Deletion)  
 	* [10 Quality Requirements](https://github.com/IndustryFusion/IndustryFusion/wiki/10-Quality-Scenarios)  
 	* [11 Risks and Technical Debts](https://github.com/IndustryFusion/IndustryFusion/wiki/11-Technical-Risks)  
 	* [12 Glossary](https://github.com/IndustryFusion/IndustryFusion/wiki/12-Glossary)  
 	* [About ar42](https://github.com/IndustryFusion/IndustryFusion/wiki/About)
+	* [arc42 template](https://github.com/IndustryFusion/IndustryFusion/wiki/arc42-template-EN)
 * [Development](https://github.com/IndustryFusion/IndustryFusion/wiki/Development-Home)
 	* [Branching](https://github.com/IndustryFusion/IndustryFusion/wiki/Branching)
 	* [Definition of Done (DoD)](https://github.com/IndustryFusion/IndustryFusion/wiki/Definition-Of-Done) 
