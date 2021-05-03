@@ -1,10 +1,11 @@
 # IndustryFusion Wiki Content
 
-* [Arc42 based documentation](https://github.com/IndustryFusion/IndustryFusion/wiki/00-arc42) 
+* [Architecture](https://github.com/IndustryFusion/IndustryFusion/wiki/00-arc42) 
 	* [01 Introduction and Goals](https://github.com/IndustryFusion/IndustryFusion/wiki/01-Introduction-and-Goals)  
 	* [02 Architecture Constraints](https://github.com/IndustryFusion/IndustryFusion/wiki/02-Architecture-Constraints)  
 	* [03 System Scope and Context](https://github.com/IndustryFusion/IndustryFusion/wiki/03-System-Scope-and-Context)  
 	* [04 Solution Strategy](https://github.com/IndustryFusion/IndustryFusion/wiki/04-Solution-Strategy)  
+		* [04.1 Solution Strategy Gateway Runtime](https://github.com/IndustryFusion/IndustryFusion/wiki/04.1-Solution-Strategy-Gateway-Runtime)  
 	* [05 Building Block View](https://github.com/IndustryFusion/IndustryFusion/wiki/05-Building-Block-View)  
 	* [06 Runtime View](https://github.com/IndustryFusion/IndustryFusion/wiki/06-Runtime-View)  
 	* [07 Deployment View](https://github.com/IndustryFusion/IndustryFusion/wiki/07-Deployment-View)  
