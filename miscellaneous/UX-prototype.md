@@ -3,7 +3,7 @@ The UX prototype is created and developed with Adobe XD software and can be view
 
 [Prototype Release MVP](https://xd.adobe.com/spec/36ca4d35-4888-4f55-b436-1fbbefa1984a-6399/)
 
-![IndustryFusion Prototype](images/prototype.png)
+![IndustryFusion Prototype](miscellaneous/images/prototype.png)
 
 ## 1. interactive prototype
 The interactive prototype is clickable demonstrating the functionality and features of IndustryFusion for each release stage. Comments are possible directly in the prototype.
