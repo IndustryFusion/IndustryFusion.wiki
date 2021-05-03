@@ -17,7 +17,7 @@
 	* [10 Quality Requirements](https://github.com/IndustryFusion/IndustryFusion/wiki/10-Quality-Scenarios)  
 	* [11 Risks and Technical Debts](https://github.com/IndustryFusion/IndustryFusion/wiki/11-Technical-Risks)  
 	* [12 Glossary](https://github.com/IndustryFusion/IndustryFusion/wiki/12-Glossary)  
-	* [About ar42](https://github.com/IndustryFusion/IndustryFusion/wiki/About)
+	* [About arc42](https://github.com/IndustryFusion/IndustryFusion/wiki/About)
 	* [arc42 template](https://github.com/IndustryFusion/IndustryFusion/wiki/arc42-template-EN)
 * [Development](https://github.com/IndustryFusion/IndustryFusion/wiki/Development-Home)
 	* [Branching](https://github.com/IndustryFusion/IndustryFusion/wiki/Branching)
