@@ -14,3 +14,4 @@
 	* [11 Risks and Technical Debts](https://github.com/IndustryFusion/IndustryFusion/wiki/11-Technical-Risks)  
 	* [12 Glossary](https://github.com/IndustryFusion/IndustryFusion/wiki/12-Glossary)  
 	* [About ar42](https://github.com/IndustryFusion/IndustryFusion/wiki/About)
+* [Development](https://github.com/IndustryFusion/IndustryFusion/wiki/development/Development-Home.md)
