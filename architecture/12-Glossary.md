@@ -1,5 +1,5 @@
 | Documentation                                 |
-| ----------------------------------------------|
+| --------------------------------------------- |
 | See [description](arc42-template-EN#glossary) |
 
 TODO
@@ -21,7 +21,9 @@ TODO
 | Machine Manufacturer                                      | Maschinenhersteller   | Wants to digitally manage the machines he manufactures and delivers to his customers                                                  |
 | Retrofitter                                               | Retrofitter           | Refurbishes old machines on request                                                                                                   |
 | Gateway                                                   |                       | The on-premise edge gateway which is connected directly to the asset and runs the IndustryFusion stack                                |
-| Smart Box (SB)                                            |                       |
+| Smart Box (SB)                                            |                       |                                                                                                                                       |
+| Field type (field target) - attribute                     |                       | Attributes correspond to the data of an asset that are fixed (static) or change infrequently and do not correspond to sensor data.    |
+| Field type (field target) - metric                        |                       | Metrics correspond to the data of an asset that are measured continuously (measurments) typically using sensors.                      |
 
 ***
 | < [11 Technical Risks](11-Technical-Risks) | ^ [index](00-arc42) | no next  > |
