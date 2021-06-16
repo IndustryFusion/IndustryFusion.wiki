@@ -1,6 +1,8 @@
 # Definition of Done (DoD)
 
 1. Implementation is done.
+1. Database migration scripts are up-to-date.
+    1. `demoinserts.sql` ist up-to-date.
 1. Intellj is free of code problems: 
     1. Checkstyle 
     1. Typescript linter
