@@ -22,6 +22,7 @@
 * [Development](https://github.com/IndustryFusion/IndustryFusion/wiki/Development-Home)
 	* [Branching](https://github.com/IndustryFusion/IndustryFusion/wiki/Branching)
 	* [Definition of Done (DoD)](https://github.com/IndustryFusion/IndustryFusion/wiki/Definition-Of-Done) 
+	* [Database Know How](https://github.com/IndustryFusion/IndustryFusion/wiki/Database) 
 * Miscellaneous
 	* [Frontend-Deployment](https://github.com/IndustryFusion/IndustryFusion/wiki/IndustryFusion-OISP-and-Fusion-Frontend-Deployment)
 	* [IndustryFusion SmartBox Gateway](https://github.com/IndustryFusion/IndustryFusion/wiki/IndustryFusion-SmartBox-Gateway--Setup-and-Onboarding-Gateway-Devices)
