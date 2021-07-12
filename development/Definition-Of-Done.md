@@ -12,6 +12,7 @@
 1. Intellj is free of code problems: 
     1. Checkstyle 
     1. Typescript linter
+    1. PMD 
     1. TBD: ...
 1. Automated tests are error-free.
 1. Manual tests are done. 
