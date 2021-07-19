@@ -18,6 +18,8 @@
 1. Manual tests are done. 
 1. Technical review is done based on a merge/pull request.
     1. TBD: Enforce merge/pull requests for development branch 
+    1. No TODOs
+    1. No console.log
 1. Code is comitted and merged in the correct branch.  
 1. The old branch is deleted local and remote. 
 1. CI pipeline is "green".
